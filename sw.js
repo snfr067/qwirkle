@@ -1,5 +1,5 @@
 const PREFIX='qwirkle-web-'+self.registration.scope+'-';
-const CACHE=PREFIX+'v1.0.0';
+const CACHE=PREFIX+'v1.1.0';
 const ASSETS=['./','./index.html','./style.css','./engine.js','./app.js','./ai-worker.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(let k of await caches.keys())if(k.startsWith(PREFIX)&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
